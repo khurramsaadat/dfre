@@ -37,23 +37,13 @@ const Footer = () => {
             <h3 className="text-sm font-bold mb-4 text-white">DM SUBMISSION</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/6-assets-pole-1-7" className={footerLinkClasses('/6-assets-pole-1-7')} style={{ display: 'inline-flex' }}>
-                  <BuildingOffice2Icon className="w-4 h-4 mr-1" aria-hidden="true" /> 6 Assets Pole 1-7
+                <Link href="/6-assets" className={footerLinkClasses('/6-assets')} style={{ display: 'inline-flex' }}>
+                  <BuildingOffice2Icon className="w-4 h-4 mr-1" aria-hidden="true" /> 6 Assets
                 </Link>
               </li>
               <li>
-                <Link href="/6-assets-pole-8-12" className={footerLinkClasses('/6-assets-pole-8-12')} style={{ display: 'inline-flex' }}>
-                  <DocumentDuplicateIcon className="w-4 h-4 mr-1" aria-hidden="true" /> 6 Assets Pole 8-12
-                </Link>
-              </li>
-              <li>
-                <Link href="/3-assets-pole-1-7" className={footerLinkClasses('/3-assets-pole-1-7')} style={{ display: 'inline-flex' }}>
-                  <DocumentTextIcon className="w-4 h-4 mr-1" aria-hidden="true" /> 3 Assets Pole 1-7
-                </Link>
-              </li>
-              <li>
-                <Link href="/3-assets-pole-8-12" className={footerLinkClasses('/3-assets-pole-8-12')} style={{ display: 'inline-flex' }}>
-                  <DocumentDuplicateIcon className="w-4 h-4 mr-1" aria-hidden="true" /> 3 Assets Pole 8-12
+                <Link href="/3-assets" className={footerLinkClasses('/3-assets')} style={{ display: 'inline-flex' }}>
+                  <DocumentTextIcon className="w-4 h-4 mr-1" aria-hidden="true" /> 3 Assets
                 </Link>
               </li>
             </ul>
@@ -64,13 +54,8 @@ const Footer = () => {
             <h3 className="text-sm font-bold mb-4 text-white">PUBLISH</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/pole-1-7" className={footerLinkClasses('/pole-1-7')} style={{ display: 'inline-flex' }}>
-                  <PencilIcon className="w-4 h-4 mr-1" aria-hidden="true" /> Pole 1-7
-                </Link>
-              </li>
-              <li>
-                <Link href="/pole-8-12" className={footerLinkClasses('/pole-8-12')} style={{ display: 'inline-flex' }}>
-                  <DocumentDuplicateIcon className="w-4 h-4 mr-1" aria-hidden="true" /> Pole 8-12
+                <Link href="/publish" className={footerLinkClasses('/publish')} style={{ display: 'inline-flex' }}>
+                  <PencilIcon className="w-4 h-4 mr-1" aria-hidden="true" /> Publish
                 </Link>
               </li>
             </ul>

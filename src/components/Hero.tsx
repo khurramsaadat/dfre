@@ -11,19 +11,19 @@ const Hero = ({ hideButtons = false }: HeroProps) => {
       title: "6 Assets – En & Ar",
       description: "For DM Approval",
       imageUrl: "/images/card1.jpg",
-      href: "/6-assets-pole-1-7"
+      href: "/6-assets"
     },
     {
       title: "3 Assets – Arabic Only",
       description: "For DM Approval",
       imageUrl: "/images/card2.jpg",
-      href: "/3-assets-pole-1-7"
+      href: "/3-assets"
     },
     {
       title: "DFRE Schedule",
       description: "Pole layouts for publishing",
       imageUrl: "/images/card3.jpg",
-      href: "/pole-1-7"
+      href: "/publish"
     }
   ];
 

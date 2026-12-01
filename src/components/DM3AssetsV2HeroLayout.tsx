@@ -22,7 +22,7 @@ const boxesConfig: Box[] = [
   { width: 768, height: 192, left: 600, top: 1485 }    // Box 3 – centered
 ];
 
-export default function DM3AssetsV2HeroLayout() {
+export default function DM3AssetsV2HeroLayout({ widthFraction = 1 }: { widthFraction?: number } = {}) {
   const layoutWidth = 1968;
   const layoutHeight = 1818;
   const [scale, setScale] = useState(1);
@@ -43,7 +43,7 @@ export default function DM3AssetsV2HeroLayout() {
 
   useEffect(() => {
     const updateScale = () => {
-      const availableWidth = window.innerWidth;
+      const availableWidth = window.innerWidth * widthFraction;
       const availableHeight = window.innerHeight;
       const scaleWidth = availableWidth / layoutWidth;
       const scaleHeight = availableHeight / layoutHeight;
@@ -52,7 +52,7 @@ export default function DM3AssetsV2HeroLayout() {
     updateScale();
     window.addEventListener('resize', updateScale);
     return () => window.removeEventListener('resize', updateScale);
-  }, []);
+  }, [widthFraction]);
 
   const handleBoxClick = (index: number) => {
     setCurrentBoxIndex(index);
@@ -352,8 +352,8 @@ export default function DM3AssetsV2HeroLayout() {
     <div
       ref={containerRef}
       style={{
-        width: '100vw',
-        minHeight: '100vh',
+        width: `${100 * widthFraction}vw`,
+        minHeight: widthFraction < 1 ? 'auto' : '100vh',
         overflow: showReport ? 'auto' : 'hidden',
         background: backgroundColor,
         position: 'relative',

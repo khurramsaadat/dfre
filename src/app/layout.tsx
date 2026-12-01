@@ -17,8 +17,9 @@ export const metadata: Metadata = {
   keywords: [
     'Layout Factory',
     'DM',
-    '6 Assets Pole 1-7',
-    '3 Assets Pole 1-7',
+    '6 Assets',
+    '3 Assets',
+    'Publish',
     'Design Studio',
     'DFRE Templates',
     'Layout Creation',

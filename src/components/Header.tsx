@@ -27,6 +27,7 @@ interface NavItem {
 interface NavGroup {
   label: string;
   icon: typeof HomeIcon;
+  href?: string;
   items: NavItem[];
 }
 
@@ -35,19 +36,15 @@ const navGroups: NavGroup[] = [
     label: 'DM Submission',
     icon: BuildingOffice2Icon,
     items: [
-      { name: '6 Assets Pole 1-7', href: '/6-assets-pole-1-7', icon: BuildingOffice2Icon },
-      { name: '6 Assets Pole 8-12', href: '/6-assets-pole-8-12', icon: DocumentDuplicateIcon },
-      { name: '3 Assets Pole 1-7', href: '/3-assets-pole-1-7', icon: DocumentTextIcon },
-      { name: '3 Assets Pole 8-12', href: '/3-assets-pole-8-12', icon: DocumentDuplicateIcon },
+      { name: '6 Assets', href: '/6-assets', icon: BuildingOffice2Icon },
+      { name: '3 Assets', href: '/3-assets', icon: DocumentTextIcon },
     ],
   },
   {
     label: 'Publish',
     icon: PencilIcon,
-    items: [
-      { name: 'Pole 1-7', href: '/pole-1-7', icon: PencilIcon },
-      { name: 'Pole 8-12', href: '/pole-8-12', icon: DocumentDuplicateIcon },
-    ],
+    href: '/publish',
+    items: [],
   },
   {
     label: 'Tools',
@@ -113,7 +110,7 @@ const Header = () => {
 
   // Check if any route in a group is active
   const isGroupActive = (group: NavGroup) =>
-    group.items.some((item) => pathname === item.href);
+    group.href ? pathname === group.href : group.items.some((item) => pathname === item.href);
 
   // Desktop dropdown hover handlers with small delay to prevent flicker
   const handleDropdownEnter = (label: string) => {
@@ -170,12 +167,21 @@ const Header = () => {
               <span>Home</span>
             </Link>
 
-            {/* Dropdown groups */}
+            {/* Nav groups – direct links or dropdowns */}
             {navGroups.map((group) => {
               const GroupIcon = group.icon;
-              const isOpen = openDropdown === group.label;
               const active = isGroupActive(group);
 
+              if (group.href) {
+                return (
+                  <Link key={group.label} href={group.href} className={getLinkClasses(group.href)}>
+                    <GroupIcon className="w-4 h-4 mr-1" />
+                    <span>{group.label}</span>
+                  </Link>
+                );
+              }
+
+              const isOpen = openDropdown === group.label;
               return (
                 <div
                   key={group.label}
@@ -277,12 +283,34 @@ const Header = () => {
 
             <hr className="border border-white/20" />
 
-            {/* Accordion groups */}
+            {/* Accordion groups and direct links */}
             {navGroups.map((group, groupIdx) => {
               const GroupIcon = group.icon;
-              const isExpanded = expandedMobileGroup === group.label;
               const active = isGroupActive(group);
 
+              if (group.href) {
+                return (
+                  <div
+                    key={group.label}
+                    className={`link-slide-up ${linksVisible ? 'animate' : ''}`}
+                    style={{ animationDelay: `${(groupIdx + 1) * 100}ms` }}
+                  >
+                    <Link
+                      href={group.href}
+                      className={getMobileLinkClasses(group.href)}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <GroupIcon className="w-5 h-5" />
+                      <span>{group.label}</span>
+                    </Link>
+                    {groupIdx < navGroups.length - 1 && (
+                      <hr className="border border-white/20 mt-3" />
+                    )}
+                  </div>
+                );
+              }
+
+              const isExpanded = expandedMobileGroup === group.label;
               return (
                 <div
                   key={group.label}

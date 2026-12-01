@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Pole 8-12',
+  title: 'Publish',
+  description: 'Design studio for Pole 1-7 and Pole 8-12 digital signage layouts',
 };
 
-export default function DesignStudioV2Layout({
+export default function PublishLayout({
   children,
 }: {
   children: React.ReactNode;
