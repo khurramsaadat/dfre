@@ -168,7 +168,7 @@ export default function DM6AssetsV2HeroLayout({ widthFraction = 1 }: { widthFrac
           useCORS: true,
           allowTaint: true,
           onclone: (clonedDoc) => {
-            const clonedElement = clonedDoc.querySelector('[data-layout-ref]') as HTMLElement;
+            const clonedElement = clonedDoc.querySelector('[data-layout-ref="dm6-pole812"]') as HTMLElement;
             if (clonedElement) {
               clonedElement.style.transform = 'none';
               clonedElement.style.width = layoutWidth + 'px';
@@ -367,7 +367,7 @@ export default function DM6AssetsV2HeroLayout({ widthFraction = 1 }: { widthFrac
     >
       <div
         ref={layoutRef}
-        data-layout-ref
+        data-layout-ref="dm6-pole812"
         style={{
           width: layoutWidth,
           height: layoutHeight,
