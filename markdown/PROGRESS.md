@@ -360,3 +360,19 @@
 - [x] Build verified: all routes compile, 0 console errors, 0 lint errors
 - [x] Browser tested via Playwright MCP: both sections render, controls work, navbar dropdown works
 - Revision: Initially built with single generic upload zone accepting any image. Revised per user feedback to use two fixed-canvas sections with strict dimension validation, matching the Publish page design exactly.
+
+### Session 8 – Overlay Modal and Info Bar Redesign
+- [x] Created shared `BoxImageOverlay.tsx` component with `BoxImageOverlay` and `BoxInfoBar` exports
+- [x] Redesigned center hover modal: bigger container, structured layout (filename → Image Size label + resolution → divider → Box Size label + resolution → decimal ratios → Click to Change)
+- [x] Restyled bottom info bar: larger font, simplified ratio labels (decimal only)
+- [x] Replaced inline overlay/info bar code in all 7 components with shared component imports
+- [x] Removed `calculateAspectRatio` function from 6 components (no longer needed)
+- [x] Build verified: all routes compile, 0 errors
+- [x] Browser tested via Playwright MCP: overlay and info bar render correctly on hover
+
+### Session 8b – Three-Tier Mismatch Indicator System
+- [x] Added yellow/amber "Size Mismatch" badge to all 6 layout components (Pole17, Pole812, DM6, DM6V2, DM3, DM3V2)
+- [x] Three-tier color system: green (exact pixel match), amber (size mismatch), red (aspect ratio mismatch)
+- [x] Updated `BoxImageOverlay.tsx` with `ratioColor()` / `ratioColorLight()` helpers and internal `exactMatch` computation
+- [x] Capture-hide support for `.size-mismatch-badge` in CSS (publish pages) and querySelectorAll (DM components)
+- [x] Build verified: all routes compile, 0 TypeScript errors, 0 lint errors

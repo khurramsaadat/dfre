@@ -273,3 +273,21 @@ _Log all user inputs here with timestamps (YYYY-MM-DD HH:mm) as per project rule
 - The Publish page positions ADVI relative to Box 3 (the bottom strip), not the entire canvas width
 - Fix: derive Box 3 geometry from canvas size and apply the same formula as Pole17Section/Pole812Section
 - Reference image attached showing correct ADVI placement at "ADVI-261126-090783"
+
+2026-12-09 12:25:
+- User request: Redesign the box hover overlay modal (center) and bottom info bar across all components
+- Current overlay is too small and fonts are too hard to read
+- Desired layout: Filename at top → "Image Size" label → image resolution (bigger font) → divider → "Box Size" label → box resolution (bigger font) → aspect ratios (decimal only) → "Click to Change"
+- Extract into shared reusable component to avoid 7x code duplication
+- Keep aspect ratios but simplify to decimal-only format, e.g. (1.62) instead of 207:128 (1.62)
+- Restyle both the center hover modal AND the bottom info bar
+- Screenshots attached showing current small overlay for reference
+
+2026-12-09 13:30:
+- User request: Move aspect ratio decimals inline after resolution (not separate line), increase overlay transparency
+- User request: Change gray labels (Image Size, Box Size, filename) to darker/black for readability
+- User request: Box 3 (800×180) is too short for vertical overlay — add compact horizontal layout for short boxes
+- User request: Audit all 6 layout components for missing mismatch warnings when wrong-size images imported
+- User selected Option B: Add separate yellow/amber "Size Mismatch" badge alongside existing red "Aspect Ratio Mismatch"
+- Three-tier system: green (exact), amber (size mismatch), red (ratio mismatch)
+- User granted permission: "when done please push all code to my repo"

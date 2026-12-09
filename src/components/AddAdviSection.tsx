@@ -2,6 +2,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import html2canvas from 'html2canvas';
+import { BoxImageOverlay } from './BoxImageOverlay';
 
 /* ── Types ─────────────────────────────────────────────────── */
 type Position = { x: number; y: number };
@@ -193,16 +194,7 @@ export default function AddAdviSection({ canvasWidth, canvasHeight }: AddAdviSec
                 <div className="relative w-full h-full">
                   <Image src={image} alt="Imported layout" fill className="object-contain" />
                   <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/0 to-black/0 group-hover:from-black/20 group-hover:via-black/10 group-hover:to-black/30 transition-all duration-300 capturing:opacity-0" />
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 capturing:hidden">
-                    <div className="bg-white/70 backdrop-blur-xl px-5 py-4 rounded-2xl shadow-2xl border border-white/30 transform -translate-y-2 group-hover:translate-y-0 transition-transform duration-300 text-center max-w-[90%]">
-                      {imageSize && (
-                        <div className="text-gray-700 text-sm font-medium mb-1">
-                          {imageSize.width} × {imageSize.height}
-                        </div>
-                      )}
-                      <span className="text-gray-500 font-medium text-xs tracking-wider uppercase">Click to Change</span>
-                    </div>
-                  </div>
+                  <BoxImageOverlay imageSize={imageSize} boxWidth={canvasWidth} boxHeight={canvasHeight} arMatch={true} />
                 </div>
               ) : (
                 <div className="relative w-full h-full flex items-center justify-center">

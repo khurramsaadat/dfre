@@ -40,6 +40,9 @@ export default function PublishPage() {
         .capturing .aspect-ratio-badge {
           display: none !important;
         }
+        .capturing .size-mismatch-badge {
+          display: none !important;
+        }
         .capturing .fit-to-screen-btn {
           display: none !important;
         }

@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.6.2] - 2026-12-09
+
+### Added – Three-Tier Mismatch Indicator System
+- **Yellow "Size Mismatch" badge** (amber) added to all 6 layout components: appears when image pixels don't exactly match box pixels but aspect ratio is within 3% tolerance
+- **Three-tier color system** in overlay and info bar: green (exact pixel match), amber (size mismatch only), red (aspect ratio mismatch)
+- **Updated `BoxImageOverlay.tsx`**: new `ratioColor()` and `ratioColorLight()` helpers compute color tier from `arMatch` and `exactMatch` flags
+- **Capture-hide support**: `.size-mismatch-badge` hidden during JPG export via CSS rules in `publish/page.tsx` and `publish/add-advi/page.tsx`, and via `querySelectorAll` in 4 DM layout components
+- **Components updated**: `Pole17Section`, `Pole812Section`, `DM6AssetsHeroLayout`, `DM6AssetsV2HeroLayout`, `DM3AssetsHeroLayout`, `DM3AssetsV2HeroLayout`, `BoxImageOverlay`
+
+## [0.6.1] - 2026-12-09
+
+### Changed – Overlay Modal and Info Bar Redesign
+- **New shared component**: `BoxImageOverlay.tsx` with `BoxImageOverlay` (center hover modal) and `BoxInfoBar` (bottom gradient bar)
+- **Center hover modal** redesigned across all 7 box components:
+  - Larger container (`px-8 py-6`, `min-w-[280px]`, `rounded-3xl`)
+  - Structured layout: filename → "Image Size" label + resolution → divider → "Box Size" label + resolution
+  - Bigger fonts: `text-lg font-semibold` for resolutions (up from `text-sm`), `text-sm` for labels (up from `text-xs`)
+  - Aspect ratios simplified to decimal-only: `(1.62) · (1.63)` — removed verbose ratio notation like `207:128`
+- **Bottom info bar** restyled:
+  - Larger font (`fontSize: 14`, up from `12`)
+  - Simplified ratio labels: `Box Ratio: (1.78)` / `Image Ratio: (1.78)`
+  - Added spacing in dimension display: `Box: 1280 × 720` (instead of `1280×720`)
+- **Removed** inline `calculateAspectRatio` function from 6 components (no longer needed)
+- **Components updated**: `Pole17Section`, `Pole812Section`, `DM6AssetsHeroLayout`, `DM6AssetsV2HeroLayout`, `DM3AssetsHeroLayout`, `DM3AssetsV2HeroLayout`, `AddAdviSection`
+
 ## [0.6.0] - 2026-12-09
 
 ### Added – Add ADVI Stamp Tool

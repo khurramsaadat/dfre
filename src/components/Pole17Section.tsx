@@ -2,6 +2,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import html2canvas from 'html2canvas';
+import { BoxImageOverlay, BoxInfoBar } from './BoxImageOverlay';
 
 type Box = {
   width: number;
@@ -122,11 +123,6 @@ export default function Pole17Section() {
     img.src = box.image;
   };
 
-  const calculateAspectRatio = (width: number, height: number): string => {
-    const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
-    const divisor = gcd(width, height);
-    return `${width / divisor}:${height / divisor}`;
-  };
 
   const handleDragEnter = (e: React.DragEvent, boxKey: keyof BoxState) => { e.preventDefault(); e.stopPropagation(); setDragTarget(boxKey); };
   const handleDragLeave = (e: React.DragEvent) => { e.preventDefault(); e.stopPropagation(); setDragTarget(null); };
@@ -244,8 +240,6 @@ export default function Pole17Section() {
 
   const renderBox = (boxKey: keyof BoxState, box: Box) => {
     const arMatch = box.imageSize ? aspectRatioMatches(box.imageSize.width, box.imageSize.height, box.width, box.height) : true;
-    const imageRatioDecimal = box.imageSize ? (box.imageSize.width / box.imageSize.height).toFixed(2) : '0.00';
-    const boxRatioDecimal = (box.width / box.height).toFixed(2);
 
     return (
       <div
@@ -261,24 +255,7 @@ export default function Pole17Section() {
           <div className="relative w-full h-full">
             <Image src={box.image} alt={`Box ${boxKey}`} fill className="object-contain" />
             <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/0 to-black/0 group-hover:from-black/20 group-hover:via-black/10 group-hover:to-black/30 transition-all duration-300 capturing:opacity-0" />
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 capturing:hidden">
-              <div className="bg-white/70 backdrop-blur-xl px-5 py-4 rounded-2xl shadow-2xl border border-white/30 transform -translate-y-2 group-hover:translate-y-0 transition-transform duration-300 text-center max-w-[90%]">
-                {box.fileName && <div className="text-gray-500 text-xs tracking-wide mb-1.5 truncate uppercase" title={box.fileName}>{box.fileName}</div>}
-                <div className="text-gray-700 text-sm font-medium mb-1">
-                  {box.imageSize ? `${box.imageSize.width} × ${box.imageSize.height}` : 'N/A'}
-                  <span className="text-gray-400 mx-1.5">→</span>
-                  {box.width} × {box.height}
-                </div>
-                {box.imageSize && (
-                  <div className="text-sm mb-2" style={{ color: arMatch ? '#059669' : '#dc2626' }}>
-                    {calculateAspectRatio(box.imageSize.width, box.imageSize.height)} ({imageRatioDecimal})
-                    <span className="text-gray-400 mx-1.5">·</span>
-                    {calculateAspectRatio(box.width, box.height)} ({boxRatioDecimal})
-                  </div>
-                )}
-                <span className="text-gray-500 font-medium text-xs tracking-wider uppercase">Click to Change</span>
-              </div>
-            </div>
+            <BoxImageOverlay fileName={box.fileName} imageSize={box.imageSize} boxWidth={box.width} boxHeight={box.height} arMatch={arMatch} />
           </div>
         ) : (
           <div className="relative w-full h-full flex items-center justify-center">
@@ -298,6 +275,12 @@ export default function Pole17Section() {
             Aspect Ratio Mismatch
           </div>
         )}
+        {box.image && box.imageSize && arMatch && (box.imageSize.width !== box.width || box.imageSize.height !== box.height) && (
+          <div className="size-mismatch-badge absolute top-2 right-2 z-10 bg-amber-500 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5 pointer-events-none">
+            <svg width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>
+            Size Mismatch
+          </div>
+        )}
         {((!arMatch && box.image && box.imageSize) || fittedBoxes[boxKey]) && (
           <button
             className={`fit-to-screen-btn absolute top-2 left-2 z-10 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5 opacity-100 transition-all duration-300 ${fittedBoxes[boxKey] ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-blue-600 hover:bg-blue-700'}`}
@@ -315,16 +298,7 @@ export default function Pole17Section() {
           </button>
         )}
         {showInfoBars && box.image && box.imageSize && (
-          <div className="image-size-info absolute bottom-0 left-0 right-0 z-10 pointer-events-none" style={{ fontSize: 12, color: '#f0f0f0', background: 'linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0.35))', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', padding: '5px 10px', lineHeight: 1.7 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span>Box: {box.width}×{box.height}</span>
-              <span>Image: {box.imageSize.width}×{box.imageSize.height}</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: arMatch ? '#4ade80' : '#f87171' }}>
-              <span>Box Aspect Ratio: {calculateAspectRatio(box.width, box.height)} ({boxRatioDecimal})</span>
-              <span>Image Aspect Ratio: {calculateAspectRatio(box.imageSize.width, box.imageSize.height)} ({imageRatioDecimal})</span>
-            </div>
-          </div>
+          <BoxInfoBar imageSize={box.imageSize} boxWidth={box.width} boxHeight={box.height} arMatch={arMatch} />
         )}
         <div className="absolute inset-0 border-2 border-transparent group-hover:border-blue-500 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] transition-all duration-300 capturing:opacity-0" />
       </div>
