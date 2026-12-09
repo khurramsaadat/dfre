@@ -343,3 +343,20 @@
 - [x] Restructured Footer.tsx with grouped columns: DM SUBMISSION, PUBLISH, TOOLS, CONTACT US
   - Social icons moved to centered row above copyright
 - [x] Build verified: 11 routes compile, 0 console errors
+
+## 2026-12-09
+
+### Session 7 – Add ADVI Stamp Tool
+- [x] Created `AddAdviSection.tsx` reusable component (parametrized by canvasWidth/canvasHeight)
+- [x] Created `/publish/add-advi` page with two-section layout mirroring Publish page:
+  - Pole 1-7 section: single 1920×900 drop zone with independent controls
+  - Pole 8-12 section: single 1920×960 drop zone with independent controls
+  - Gradient divider between sections
+- [x] Strict dimension validation: rejects images not matching the exact canvas size
+- [x] Draggable ADVI overlay with same dual-element pattern as Pole sections
+- [x] Controls panel: Advertisement No., Text Color, DS Image Name, Capture Image
+- [x] Updated Header.tsx: Publish changed from direct link to dropdown group (Publish + Add ADVI)
+- [x] Updated Footer.tsx: Added Add ADVI link under PUBLISH column
+- [x] Build verified: all routes compile, 0 console errors, 0 lint errors
+- [x] Browser tested via Playwright MCP: both sections render, controls work, navbar dropdown works
+- Revision: Initially built with single generic upload zone accepting any image. Revised per user feedback to use two fixed-canvas sections with strict dimension validation, matching the Publish page design exactly.

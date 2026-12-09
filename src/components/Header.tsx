@@ -43,8 +43,10 @@ const navGroups: NavGroup[] = [
   {
     label: 'Publish',
     icon: PencilIcon,
-    href: '/publish',
-    items: [],
+    items: [
+      { name: 'Publish', href: '/publish', icon: PencilIcon },
+      { name: 'Add ADVI', href: '/publish/add-advi', icon: DocumentDuplicateIcon },
+    ],
   },
   {
     label: 'Tools',

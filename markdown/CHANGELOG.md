@@ -2,6 +2,44 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.6.0] - 2026-12-09
+
+### Added – Add ADVI Stamp Tool
+- **New page**: `/publish/add-advi` for stamping ADVI advertisement numbers onto previously captured layout JPGs
+- **Two-section layout** mirroring the Publish page structure:
+  - **Pole 1-7 section**: single 1920×900 drop zone for Pole 1-7 layout outputs
+  - **Pole 8-12 section**: single 1920×960 drop zone for Pole 8-12 layout outputs
+  - Gradient divider between sections (same as Publish page)
+- **Each section is fully independent** with its own:
+  - Click or drag-and-drop image import (single full-canvas box)
+  - **Strict dimension validation**: rejects images that don't match the required canvas size exactly, with error message showing expected vs received dimensions
+  - Draggable ADVI number overlay (same dual-element drag pattern as Pole sections)
+  - Text color picker with swatch preview
+  - DS Image Name input for export filename
+  - Reset Position button (returns ADVI to bottom-right default)
+  - Capture Image button exports stamped JPG via html2canvas at exact canvas resolution
+  - Thumbs-up graffiti animation on successful capture
+- **Reusable component**: `AddAdviSection.tsx` accepts `canvasWidth` and `canvasHeight` props
+- **Header.tsx**: "Publish" converted from direct link to dropdown group with two items:
+  - "Publish" → `/publish`
+  - "Add ADVI" → `/publish/add-advi`
+  - Desktop: hover-to-open dropdown matching DM Submission and Tools patterns
+  - Mobile: accordion-style collapsible group
+- **Footer.tsx**: Added "Add ADVI" link under PUBLISH column
+
+### Technical
+- New file: `src/components/AddAdviSection.tsx` (reusable, parametrized by canvas dimensions)
+- New file: `src/app/publish/add-advi/page.tsx` (two-section layout with shared CSS)
+- Modified: `src/components/Header.tsx` (Publish group now has items array)
+- Modified: `src/components/Footer.tsx` (new link in PUBLISH column)
+- Build verified: all routes compile, 0 console errors, 0 lint errors
+
+### Fixed – ADVI Default Position
+- ADVI number default position was at x=1700 (far right of 1920px canvas) instead of matching the Publish page
+- Fixed to derive Box 3 geometry from canvas size and use the same formula as Pole17Section/Pole812Section:
+  - Pole 1-7 (1920x900): default = (580, 855) — right edge of Box 3 area
+  - Pole 8-12 (1920x960): default = (548, 915) — right edge of Box 3 area
+
 ## [0.5.1] - 2026-11-17
 
 ### Fixed – Full App Bug Review

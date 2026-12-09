@@ -58,6 +58,11 @@ const Footer = () => {
                   <PencilIcon className="w-4 h-4 mr-1" aria-hidden="true" /> Publish
                 </Link>
               </li>
+              <li>
+                <Link href="/publish/add-advi" className={footerLinkClasses('/publish/add-advi')} style={{ display: 'inline-flex' }}>
+                  <DocumentDuplicateIcon className="w-4 h-4 mr-1" aria-hidden="true" /> Add ADVI
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -250,3 +250,26 @@ _Log all user inputs here with timestamps (YYYY-MM-DD HH:mm) as per project rule
 
 2026-11-17 17:41:
 - User requested: Full app bug review – review entire app for bugs, broken interactions, or inconsistent behavior across all pages. Fix anything not working as expected and list what was found and fixed.
+
+2026-12-09 11:22:
+- User requested: New feature under Publish dropdown – "Add ADVI" stamp tool
+- Workflow: Import a previously captured layout JPG (produced without an ADVI number), overlay the ADVI advertisement number onto it along with an image name, then re-export as JPG
+- User selections: new sub-page at /publish/add-advi, accept any JPG with auto-detect dimensions, draggable ADVI (same as Design Studio), page named "Add ADVI" in navbar
+- 6 reference images attached showing typical layout outputs (Dubai Calendar logos, Max Amini event posters, dubaicalendar.com banners)
+
+2026-12-09 11:33:
+- User feedback on first Add ADVI implementation:
+  - Rejected "accept any image format, auto-detects dimensions" approach
+  - Wants "only the known canvas sizes" (1920x900 and 1920x960)
+  - Wants TWO sections on the page (like Publish has Pole 1-7 above and Pole 8-12 below)
+  - Each section should have ONE box (not three) that accepts the full combined layout image
+  - Copy the existing Publish page design exactly (same controls overlay, same ADVI placement)
+  - ADVI number placement was wrong in first attempt
+  - Strict rejection if imported image dimensions don't match the required canvas size
+  - Each section has its own independent ADVI number, text color, and DS Image Name controls
+
+2026-12-09 11:43:
+- User feedback: ADVI number default position was wrong — appeared at far-right corner (x=1700) instead of matching the Publish page default
+- The Publish page positions ADVI relative to Box 3 (the bottom strip), not the entire canvas width
+- Fix: derive Box 3 geometry from canvas size and apply the same formula as Pole17Section/Pole812Section
+- Reference image attached showing correct ADVI placement at "ADVI-261126-090783"
